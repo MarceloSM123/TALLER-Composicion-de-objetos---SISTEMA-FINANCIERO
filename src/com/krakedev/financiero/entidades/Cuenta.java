@@ -39,7 +39,17 @@ public class Cuenta {
     }
 
     
-    public void imprimir() {
+    public Cliente getPropietario() {
+		return propietario;
+	}
+
+
+	public void setPropietario(Cliente propietario) {
+		this.propietario = propietario;
+	}
+
+
+	public void imprimir() {
         System.out.println("ID Cuenta: " + id);
         System.out.println("Saldo actual: " + saldoActual);
         System.out.println("Tipo: " + (tipo.equals("A") ? "Ahorros" : "Corriente"));
