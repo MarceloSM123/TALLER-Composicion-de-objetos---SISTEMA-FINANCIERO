@@ -54,4 +54,25 @@ public class TestBanco {
         assertFalse(resultado);
         assertEquals(0, cuenta.getSaldoActual());
     }
+    
+    @Test
+    public void testTransferirExitoso() {
+        Cuenta cuentaDestino = banco.crearCuenta(cliente);
+        banco.depositar(1000, cuenta);
+
+        boolean resultado = banco.transferir(cuenta, cuentaDestino, 400);
+        assertTrue(resultado);
+        assertEquals(600, cuenta.getSaldoActual());
+        assertEquals(400, cuentaDestino.getSaldoActual());
+    }
+
+    // Prueba transferencia fallida
+    @Test
+    public void testTransferirFallido() {
+        Cuenta cuentaDestino = banco.crearCuenta(cliente);
+        boolean resultado = banco.transferir(cuenta, cuentaDestino, 500);
+        assertFalse(resultado);
+        assertEquals(0, cuenta.getSaldoActual());
+        assertEquals(0, cuentaDestino.getSaldoActual());
+    }
 }
