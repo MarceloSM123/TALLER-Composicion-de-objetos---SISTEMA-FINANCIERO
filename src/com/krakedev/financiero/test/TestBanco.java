@@ -38,4 +38,20 @@ public class TestBanco {
         assertTrue(resultado);
         assertEquals(500, cuenta.getSaldoActual());
     }
+    
+    @Test
+    public void testRetirarExitoso() {
+        banco.depositar(1000, cuenta);
+        boolean resultado = banco.retirar(300, cuenta);
+        assertTrue(resultado);
+        assertEquals(700, cuenta.getSaldoActual());
+    }
+
+    
+    @Test
+    public void testRetirarSaldoInsuficiente() {
+        boolean resultado = banco.retirar(500, cuenta);
+        assertFalse(resultado);
+        assertEquals(0, cuenta.getSaldoActual());
+    }
 }
