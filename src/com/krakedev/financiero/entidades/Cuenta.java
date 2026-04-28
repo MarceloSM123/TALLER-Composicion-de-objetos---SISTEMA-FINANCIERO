@@ -4,13 +4,13 @@ public class Cuenta {
 	private String id;
     private double saldoActual;
     private String tipo; 
-    
+    private Cliente propietario;
 
     public Cuenta(String id) {
         this.id = id;
         this.saldoActual = 0;
         this.tipo = "A";
-        
+        this.propietario = new Cliente();
     }
 
 
@@ -43,6 +43,10 @@ public class Cuenta {
         System.out.println("ID Cuenta: " + id);
         System.out.println("Saldo actual: " + saldoActual);
         System.out.println("Tipo: " + (tipo.equals("A") ? "Ahorros" : "Corriente"));
-      
+        if (propietario != null) {
+            System.out.println("Cédula cliente: " + propietario.getCedula());
+        } else {
+            System.out.println("Cliente: No asignado");
+        }
     }
 }
