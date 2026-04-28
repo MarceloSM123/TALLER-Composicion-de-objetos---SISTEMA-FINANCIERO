@@ -31,4 +31,11 @@ public class TestBanco {
         assertEquals(0, nuevaCuenta.getSaldoActual());
         assertEquals(nuevoCliente, nuevaCuenta.getPropietario());
     }
+    
+    @Test
+    public void testDepositarExitoso() {
+        boolean resultado = banco.depositar(500, cuenta);
+        assertTrue(resultado);
+        assertEquals(500, cuenta.getSaldoActual());
+    }
 }

@@ -14,4 +14,12 @@ public class Banco {
         nuevaCuenta.setTipo("A");
         return nuevaCuenta;
     }
+    
+    public boolean depositar(double monto, Cuenta cuenta) {
+        if (monto > 0) {
+            cuenta.setSaldoActual(cuenta.getSaldoActual() + monto);
+            return true;
+        }
+        return false;
+    }
 }
